@@ -26,15 +26,15 @@ Copy [`.env.example`](.env.example) to `.env` and fill in your own values
 (never commit `.env` — it's gitignored). `../deploy.sh` reads it via
 `sfn functions deploy --env-file .env`.
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `WHISPER_MODEL` | `small` | Whisper model size (kept small deliberately — see timeout risk in `../docs/history/Task.md`) |
-| `S3_BUCKET` | *(required)* | Bucket to read the video from / write the transcript to |
-| `S3_INPUT_KEY` | `elephants_dream.mp4` | Object key of the source video |
-| `S3_OUTPUT_KEY` | `elephants_dream.txt` | Object key the transcript is written to |
-| `S3_ENDPOINT_URL` | *(none)* | STACKIT Object Storage endpoint |
-| `S3_REGION` | `eu01` | Object Storage region |
-| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | *(none)* | S3 credentials |
+| Variable                          | Default               | Purpose                                                                                      |
+| --------------------------------- | --------------------- | -------------------------------------------------------------------------------------------- |
+| `WHISPER_MODEL`                   | `small`               | Whisper model size (kept small deliberately — see timeout risk in `../docs/history/Task.md`) |
+| `S3_BUCKET`                       | _(required)_          | Bucket to read the video from / write the transcript to                                      |
+| `S3_INPUT_KEY`                    | `elephants_dream.mp4` | Object key of the source video                                                               |
+| `S3_OUTPUT_KEY`                   | `elephants_dream.txt` | Object key the transcript is written to                                                      |
+| `S3_ENDPOINT_URL`                 | _(none)_              | STACKIT Object Storage endpoint                                                              |
+| `S3_REGION`                       | `eu01`                | Object Storage region                                                                        |
+| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | _(none)_              | S3 credentials                                                                               |
 
 ## Local Development
 

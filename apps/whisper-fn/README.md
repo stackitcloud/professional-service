@@ -35,15 +35,15 @@ for the one-time manual steps.
 
 ## Project layout
 
-| Path | Purpose |
-|---|---|
-| `whisper-fn/` | The actual function: `handler.py`, dependencies, STACKIT Functions manifests |
-| `whisper-fn/.env.example` | Template for the env vars you need (S3 bucket/credentials, model size) — copy to `whisper-fn/.env`, fill in your own values, never commit it |
-| `install-sfn.sh` | Installs the `sfn` CLI (STACKIT Functions CLI) locally |
-| `setup.sh` | One-command local bootstrap: installs the sfn CLI, prepares `whisper-fn/.env`. Creates no cloud resources. |
-| `deploy.sh` | Convenience wrapper: build → auth → confirm → deploy, using `whisper-fn/.env` |
-| `GETTING-STARTED.md` | Step-by-step setup and deploy instructions |
-| `docs/history/Task.md` | Original design/planning notes (background reading, not required to run this) |
+| Path                      | Purpose                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `whisper-fn/`             | The actual function: `handler.py`, dependencies, STACKIT Functions manifests                                                                        |
+| `whisper-fn/.env.example` | Template for the env vars you need (S3 bucket/credentials, model size) — copy to `whisper-fn/.env`, fill in your own values, never commit it        |
+| `install-sfn.sh`          | Installs the `sfn` CLI (STACKIT Functions CLI) locally                                                                                              |
+| `setup.sh`                | One-command local bootstrap: installs the sfn CLI, prepares `whisper-fn/.env`. Creates no cloud resources.                                          |
+| `deploy.sh`               | Convenience wrapper: build → auth → confirm → deploy, using `whisper-fn/.env`                                                                       |
+| `GETTING-STARTED.md`      | Step-by-step setup and deploy instructions                                                                                                          |
+| `docs/history/Task.md`    | Original design/planning notes (background reading, not required to run this)                                                                       |
 | `docs/history/Handout.md` | Session log — implementation history and the disk-space blocker that paused the first deploy attempt (background reading, not required to run this) |
 
 ## Status

@@ -106,12 +106,16 @@ async def main():
     print(f"[PASS] GET /health -> {status} {body}")
 
     # GET /unknown -> 404
-    status, body = await _call(fn, {"type": "http", "method": "GET", "path": "/unknown"})
+    status, body = await _call(
+        fn, {"type": "http", "method": "GET", "path": "/unknown"}
+    )
     assert status == 404, f"expected 404, got {status}: {body}"
     print(f"[PASS] GET /unknown -> {status} {body}")
 
     # POST /transcribe without S3_BUCKET set -> 500 with a clear error message
-    status, body = await _call(fn, {"type": "http", "method": "POST", "path": "/transcribe"})
+    status, body = await _call(
+        fn, {"type": "http", "method": "POST", "path": "/transcribe"}
+    )
     assert status == 500, f"expected 500, got {status}: {body}"
     assert "S3_BUCKET" in body
     print(f"[PASS] POST /transcribe (no S3_BUCKET) -> {status} {body}")
@@ -122,7 +126,9 @@ async def main():
     # Setting os.environ here wouldn't retroactively change it, so we patch the
     # already-imported module's constant directly instead.
     handler.S3_BUCKET = "fake-bucket"
-    status, body = await _call(fn, {"type": "http", "method": "POST", "path": "/transcribe"})
+    status, body = await _call(
+        fn, {"type": "http", "method": "POST", "path": "/transcribe"}
+    )
     assert status == 200, f"expected 200, got {status}: {body}"
     assert "fake-bucket" in body
     print(f"[PASS] POST /transcribe (fake S3+whisper) -> {status} {body}")
